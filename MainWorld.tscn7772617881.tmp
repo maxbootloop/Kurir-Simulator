@@ -1,0 +1,411 @@
+[gd_scene format=3 uid="uid://c3dfth30w8hcj"]
+
+[ext_resource type="Script" uid="uid://0b8r18hmcn74" path="res://scripts/delivery_manager.gd" id="1_y0rla"]
+[ext_resource type="Texture2D" uid="uid://gs3pntep6hrx" path="res://assets/sprites/jalan_kaki.png" id="2_ngold"]
+[ext_resource type="Script" uid="uid://dcv2hlhn34r43" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/District1_Graybox.tscn" id="2_ymawn"]
+[ext_resource type="Script" uid="uid://5lhmsiqqmk2n" path="res://scripts/camera_follow.gd" id="3_camera"]
+[ext_resource type="Texture2D" uid="uid://bfrxeaylih6fy" path="res://assets/sprites/paket_tumpuk.png" id="3_x0tsy"]
+[ext_resource type="Texture2D" uid="uid://djuq0l6vkjfv1" path="res://assets/sprites/sepeda.png" id="3_x4wt1"]
+[ext_resource type="Script" uid="uid://imp5bwa6t5v6" path="res://scripts/ui/hud.gd" id="6_x4wt1"]
+[ext_resource type="Script" uid="uid://rlhti14kghsw" path="res://scripts/location_manager.gd" id="7_y0rla"]
+[ext_resource type="Script" uid="uid://vr772mhadcwj" path="res://scripts/ui/virtual_joystick.gd" id="8_hv00y"]
+[ext_resource type="Script" uid="uid://bi2qp6yeg7oax" path="res://scripts/courier_phone_ui.gd" id="10_7ir56"]
+[ext_resource type="Script" uid="uid://dxfjf20h60vwi" path="res://scripts/district_zone_handler.gd" id="11_66wvp"]
+[ext_resource type="Script" uid="uid://cc0h5e24nhx2a" path="res://scripts/building_occlusion.gd" id="12_66wvp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.65
+height = 1.3
+
+[sub_resource type="PrismMesh" id="PrismMesh_y0rla"]
+size = Vector3(0.6, 0.9, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y0rla"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4wt1"]
+bg_color = Color(0.11764706, 0.13333334, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2x46"]
+bg_color = Color(0.11764706, 0.13333334, 0.16078432, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6uu8"]
+bg_color = Color(0.6, 0.6, 0.6, 0.27450982)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_right = 80
+corner_radius_bottom_left = 80
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6gt2y"]
+bg_color = Color(1, 1, 1, 0.8235294)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i2x46"]
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ao5uo"]
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_35q0l"]
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0ts4i"]
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x6uu8"]
+radius = 1.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ao5uo"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_xuvj4"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6gt2y"]
+radius = 1.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6gt2y"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_ao5uo"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bvbpc"]
+radius = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bvbpc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xuvj4"]
+albedo_color = Color(1, 0.45490196, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xuvj4"]
+radius = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xuvj4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35q0l"]
+albedo_color = Color(1, 0, 1, 1)
+
+[node name="MainWorld" type="Node3D" unique_id=1989253721]
+script = ExtResource("1_y0rla")
+
+[node name="District1" parent="." unique_id=1712611377 instance=ExtResource("2_ymawn")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1654622025]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1161907373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+script = ExtResource("2_player")
+tex_jalan_kaki = ExtResource("2_ngold")
+tex_sepeda = ExtResource("3_x4wt1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1754750992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=1827651827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+offset = Vector2(0, 1030)
+pixel_size = 0.0022
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("2_ngold")
+
+[node name="CargoSprite" type="Sprite3D" parent="Player/Sprite3D" unique_id=1533791034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.9, -0.02)
+pixel_size = 0.0008
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("3_x0tsy")
+
+[node name="ArrowPivot" type="Node3D" parent="Player" unique_id=459585521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="ArrowMesh" type="MeshInstance3D" parent="Player/ArrowPivot" unique_id=205323778]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1.6)
+mesh = SubResource("PrismMesh_y0rla")
+surface_material_override/0 = SubResource("StandardMaterial3D_y0rla")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=337600759 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.6691305, 0.7431448, 0, -0.7431448, 0.6691305, 0, 11, 10)
+projection = 1
+size = 12.0
+script = ExtResource("3_camera")
+target = NodePath("../Player")
+offset = Vector3(0, 13, 11)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=702901572]
+script = ExtResource("6_x4wt1")
+
+[node name="TopBar" type="PanelContainer" parent="HUD" unique_id=1492173653]
+custom_minimum_size = Vector2(0, 76)
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar" unique_id=1092175425]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopBar/MarginContainer" unique_id=2070833067]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MoneyLabel" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1961464763]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="VehicleLabel" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=375705940]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="StaminaLabel" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=2139183055]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Stamina"
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1054395416]
+custom_minimum_size = Vector2(110, 24)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+
+[node name="StressLabel" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=858115711]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Stress"
+
+[node name="StressBar" type="ProgressBar" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1818071928]
+modulate = Color(1, 0, 0, 1)
+custom_minimum_size = Vector2(110, 24)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+
+[node name="TaskLabel" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=559035908]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="EventPopup" type="PanelContainer" parent="HUD" unique_id=1061933430]
+custom_minimum_size = Vector2(520, 320)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -160.0
+offset_right = 260.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x4wt1")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/EventPopup" unique_id=1432446143]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/EventPopup/MarginContainer" unique_id=1242352436]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/EventPopup/MarginContainer/VBoxContainer" unique_id=748582645]
+layout_mode = 2
+
+[node name="DescLabel" type="RichTextLabel" parent="HUD/EventPopup/MarginContainer/VBoxContainer" unique_id=397237271]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+fit_content = true
+
+[node name="ChoicesBox" type="VBoxContainer" parent="HUD/EventPopup/MarginContainer/VBoxContainer" unique_id=667083842]
+layout_mode = 2
+
+[node name="OutcomeLabel" type="Label" parent="HUD/EventPopup/MarginContainer/VBoxContainer" unique_id=1474473585]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="HUD/EventPopup/MarginContainer/VBoxContainer" unique_id=1451891686]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+tooltip_text = "Lanjut Narik"
+text = "Lanjut Narik"
+
+[node name="ActionPopup" type="PanelContainer" parent="HUD" unique_id=2101795351]
+visible = false
+custom_minimum_size = Vector2(480, 280)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -44.5
+offset_right = 27.0
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i2x46")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/ActionPopup" unique_id=1140332184]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ActionPopup/MarginContainer" unique_id=2026835002]
+layout_mode = 2
+
+[node name="ActionTitle" type="Label" parent="HUD/ActionPopup/MarginContainer/VBoxContainer" unique_id=1373669749]
+layout_mode = 2
+
+[node name="ActionDesc" type="Label" parent="HUD/ActionPopup/MarginContainer/VBoxContainer" unique_id=1794619593]
+layout_mode = 2
+
+[node name="ActionButtons" type="VBoxContainer" parent="HUD/ActionPopup/MarginContainer/VBoxContainer" unique_id=1517627406]
+layout_mode = 2
+
+[node name="CloseActionBtn" type="Button" parent="HUD/ActionPopup/MarginContainer/VBoxContainer" unique_id=2053893966]
+layout_mode = 2
+text = "Tutup"
+
+[node name="SafeArea" type="MarginContainer" parent="HUD" unique_id=1264713458]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VirtualJoystick" type="Control" parent="HUD/SafeArea" unique_id=695377620]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+script = ExtResource("8_hv00y")
+
+[node name="Base" type="Panel" parent="HUD/SafeArea/VirtualJoystick" unique_id=1408553005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x6uu8")
+
+[node name="Knob" type="Panel" parent="HUD/SafeArea/VirtualJoystick/Base" unique_id=1824618094]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 112.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6gt2y")
+
+[node name="CourierPhoneUI" type="Control" parent="HUD" unique_id=478482231]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_7ir56")
+
+[node name="PickupZones" type="Node3D" parent="." unique_id=174903944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.75, -55)
+visible = false
+
+[node name="GudangPaket" type="Area3D" parent="PickupZones" unique_id=276625814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.8, -55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupZones/GudangPaket" unique_id=78571823]
+shape = SubResource("CylinderShape3D_i2x46")
+debug_color = Color(0, 0.019607844, 0.98039216, 0.41960785)
+
+[node name="RestoGeprek" type="Area3D" parent="PickupZones" unique_id=1402966391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.8, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupZones/RestoGeprek" unique_id=1605153617]
+shape = SubResource("CylinderShape3D_ao5uo")
+
+[node name="KedaiBoba" type="Area3D" parent="PickupZones" unique_id=306238726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.6, -48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupZones/KedaiBoba" unique_id=1084770713]
+shape = SubResource("CylinderShape3D_35q0l")
+
+[node name="KiosPasar" type="Area3D" parent="PickupZones" unique_id=1956984069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.8, -14)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupZones/KiosPasar" unique_id=1090502781]
+shape = SubResource("CylinderShape3D_0ts4i")
+
+[node name="DropoffZones" type="Node3D" parent="." unique_id=1515298733]
+
+[node name="RumahPakRT" type="Area3D" parent="DropoffZones" unique_id=490211623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.6, -49)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropoffZones/RumahPakRT" unique_id=1679283426]
+shape = SubResource("CylinderShape3D_x6uu8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DropoffZones/RumahPakRT" unique_id=759077655]
+mesh = SubResource("CylinderMesh_ao5uo")
+surface_material_override/0 = SubResource("ORMMaterial3D_xuvj4")
+
+[node name="WarungBuSiti" type="Area3D" parent="DropoffZones" unique_id=1534090268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropoffZones/WarungBuSiti" unique_id=1630480487]
+shape = SubResource("CylinderShape3D_6gt2y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DropoffZones/WarungBuSiti" unique_id=1289341306]
+mesh = SubResource("CylinderMesh_6gt2y")
+surface_material_override/0 = SubResource("ORMMaterial3D_ao5uo")
+
+[node name="KostMasBudi" type="Area3D" parent="DropoffZones" unique_id=1697166184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.6, 43.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropoffZones/KostMasBudi" unique_id=852265220]
+shape = SubResource("CylinderShape3D_x6uu8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DropoffZones/KostMasBudi" unique_id=583312900]
+mesh = SubResource("CylinderMesh_ao5uo")
+surface_material_override/0 = SubResource("ORMMaterial3D_xuvj4")
+
+[node name="WarkopZone" type="Area3D" parent="." unique_id=811806766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.6, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WarkopZone" unique_id=1924041674]
+shape = SubResource("CylinderShape3D_bvbpc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WarkopZone" unique_id=1103656025]
+mesh = SubResource("CylinderMesh_bvbpc")
+surface_material_override/0 = SubResource("StandardMaterial3D_xuvj4")
+
+[node name="ShopZone" type="Area3D" parent="." unique_id=817556482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.6, -50)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopZone" unique_id=1718092005]
+shape = SubResource("CylinderShape3D_xuvj4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ShopZone" unique_id=1733906249]
+mesh = SubResource("CylinderMesh_xuvj4")
+surface_material_override/0 = SubResource("StandardMaterial3D_35q0l")
+
+[node name="LocationManager" type="Node" parent="." unique_id=433485659]
+script = ExtResource("7_y0rla")
+
+[node name="DistrictZoneHandler" type="Node" parent="." unique_id=411153552 node_paths=PackedStringArray("player")]
+script = ExtResource("11_66wvp")
+player = NodePath("../Player")
+
+[node name="BuildingOcclusion" type="Node" parent="." unique_id=1215394955]
+script = ExtResource("12_66wvp")
